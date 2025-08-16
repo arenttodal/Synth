@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vintage Analog Synth — Modular</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="synth-container">
+    <div class="header">
+      <div class="brand">VINTAGE SYNTH</div>
+      <div class="preset-controls">
+        <select class="preset-select" id="presetSelect">
+          <option value="init">Init</option>
+          <option value="warmPad">Warm Pad</option>
+          <option value="brassyLead">Brassy Lead</option>
+          <option value="deepBass">Deep Bass</option>
+          <option value="pluck">Pluck</option>
+          <option value="syncLead">Sync Lead</option>
+          <option value="fmBite">FM Bite</option>
+          <option value="noisySweep">Noisy Sweep</option>
+          <option value="triKeys">Tri Keys</option>
+          <option value="pwmIsh">PWM-ish</option>
+        </select>
+      </div>
+      <div class="master-volume">
+        <span>MASTER</span>
+        <div class="knob-container">
+          <div class="knob" id="masterGain" data-param="global.masterGain" data-min="-60" data-max="0" data-value="-6">
+            <div class="knob-indicator"></div>
+            <div class="knob-value">-6 dB</div>
+          </div>
+        </div>
+        <span class="led" id="activityLed"></span>
+      </div>
+    </div>
+
+    <div class="main-panel">
+      <div class="section">
+        <div class="section-title">Oscillators</div>
+        <div class="oscillators">
+          <!-- OSC 1 -->
+          <div class="osc-panel" data-osc="1">
+            <div class="osc-header">
+              <span class="osc-label">OSC 1</span>
+              <div class="wave-selector" data-osc="1">
+                <button class="wave-btn active" data-wave="sine">SIN</button>
+                <button class="wave-btn" data-wave="triangle">TRI</button>
+                <button class="wave-btn" data-wave="sawtooth">SAW</button>
+                <button class="wave-btn" data-wave="square">SQR</button>
+                <button class="wave-btn" data-wave="noise">NOI</button>
+              </div>
+            </div>
+            <div class="controls-row">
+              <div class="knob-container"><div class="knob" data-param="osc1.oct" data-min="-2" data-max="2" data-value="0" data-type="int"><div class="knob-indicator"></div><div class="knob-value">0</div></div><div class="knob-label">OCT</div></div>
+              <div class="knob-container"><div class="knob" data-param="osc1.semi" data-min="-12" data-max="12" data-value="0" data-type="int"><div class="knob-indicator"></div><div class="knob-value">0</div></div><div class="knob-label">SEMI</div></div>
+              <div class="knob-container"><div class="knob" data-param="osc1.fine" data-min="-50" data-max="50" data-value="0"><div class="knob-indicator"></div><div class="knob-value">0</div></div><div class="knob-label">FINE</div></div>
+              <div class="knob-container"><div class="knob" data-param="osc1.level" data-min="0" data-max="1" data-value="0.7"><div class="knob-indicator"></div><div class="knob-value">70%</div></div><div class="knob-label">LEVEL</div></div>
+            </div>
+          </div>
+          <!-- OSC 2 -->
+          <div class="osc-panel" data-osc="2">
+            <div class="osc-header">
+              <span class="osc-label">OSC 2</span>
+              <span class="badge" id="syncBadge">SYNC*</span>
+              <div class="wave-selector" data-osc="2">
+                <button class="wave-btn active" data-wave="sine">SIN</button>
+                <button class="wave-btn" data-wave="triangle">TRI</button>
+                <button class="wave-btn" data-wave="sawtooth">SAW</button>
+                <button class="wave-btn" data-wave="square">SQR</button>
+                <button class="wave-btn" data-wave="noise">NOI</button>
+              </div>
+            </div>
+            <div class="controls-row">
+              <div class="knob-container"><div class="knob" data-param="osc2.oct" data-min="-2" data-max="2" data-value="0" data-type="int"><div class="knob-indicator"></div><div class="knob-value">0</div></div><div class="knob-label">OCT</div></div>
+              <div class="knob-container"><div class="knob" data-param="osc2.semi" data-min="-12" data-max="12" data-value="0" data-type="int"><div class="knob-indicator"></div><div class="knob-value">0</div></div><div class="knob-label">SEMI</div></div>
+              <div class="knob-container"><div class="knob" data-param="osc2.fine" data-min="-50" data-max="50" data-value="0"><div class="knob-indicator"></div><div class="knob-value">0</div></div><div class="knob-label">FINE</div></div>
+              <div class="knob-container"><div class="knob" data-param="osc2.level" data-min="0" data-max="1" data-value="0.5"><div class="knob-indicator"></div><div class="knob-value">50%</div></div><div class="knob-label">LEVEL</div></div>
+            </div>
+          </div>
+          <!-- OSC 3 -->
+          <div class="osc-panel" data-osc="3">
+            <div class="osc-header">
+              <span class="osc-label">OSC 3</span>
+              <span class="badge" id="fmBadge">FM→1</span>
+              <div class="wave-selector" data-osc="3">
+                <button class="wave-btn active" data-wave="sine">SIN</button>
+                <button class="wave-btn" data-wave="triangle">TRI</button>
+                <button class="wave-btn" data-wave="sawtooth">SAW</button>
+                <button class="wave-btn" data-wave="square">SQR</button>
+                <button class="wave-btn" data-wave="noise">NOI</button>
+              </div>
+            </div>
+            <div class="controls-row">
+              <div class="knob-container"><div class="knob" data-param="osc3.oct" data-min="-2" data-max="2" data-value="0" data-type="int"><div class="knob-indicator"></div><div class="knob-value">0</div></div><div class="knob-label">OCT</div></div>
+              <div class="knob-container"><div class="knob" data-param="osc3.semi" data-min="-12" data-max="12" data-value="0" data-type="int"><div class="knob-indicator"></div><div class="knob-value">0</div></div><div class="knob-label">SEMI</div></div>
+              <div class="knob-container"><div class="knob" data-param="osc3.fine" data-min="-50" data-max="50" data-value="0"><div class="knob-indicator"></div><div class="knob-value">0</div></div><div class="knob-label">FINE</div></div>
+              <div class="knob-container"><div class="knob" data-param="osc3.level" data-min="0" data-max="1" data-value="0.3"><div class="knob-indicator"></div><div class="knob-value">30%</div></div><div class="knob-label">LEVEL</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section filter-section">
+        <div class="mixer-controls">
+          <div class="section-title">Mixer</div>
+          <div class="knob-container">
+            <div class="knob" data-param="mixer.drive" data-min="0" data-max="1" data-value="0.2"><div class="knob-indicator"></div><div class="knob-value">20%</div></div>
+            <div class="knob-label">DRIVE</div>
+          </div>
+        </div>
+        <div>
+          <div class="section-title">Filter</div>
+          <div class="filter-controls">
+            <div class="knob-container"><div class="knob big-knob" data-param="filter.cutoff" data-min="20" data-max="20000" data-value="1200" data-scale="log"><div class="knob-indicator"></div><div class="knob-value">1.2 kHz</div></div><div class="knob-label">CUTOFF</div></div>
+            <div class="knob-container"><div class="knob" data-param="filter.res" data-min="0.5" data-max="20" data-value="0.7"><div class="knob-indicator"></div><div class="knob-value">0.7</div></div><div class="knob-label">RES</div></div>
+            <div class="knob-container"><div class="knob" data-param="filter.keytrack" data-min="0" data-max="1" data-value="0.5"><div class="knob-indicator"></div><div class="knob-value">50%</div></div><div class="knob-label">KEY TRK</div></div>
+            <div class="knob-container"><div class="knob" data-param="filter.envAmt" data-min="-1" data-max="1" data-value="0.3"><div class="knob-indicator"></div><div class="knob-value">30%</div></div><div class="knob-label">ENV AMT</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="envelopes">
+          <div class="envelope-panel">
+            <div class="section-title">AMP ENVELOPE</div>
+            <div class="adsr-controls">
+              <div class="slider-container"><div class="slider" data-param="env.amp.attack" data-min="0" data-max="0.5" data-value="0.01"><div class="slider-track"></div></div><div class="slider-label">A</div></div>
+              <div class="slider-container"><div class="slider" data-param="env.amp.decay" data-min="0" data-max="2" data-value="0.15"><div class="slider-track"></div></div><div class="slider-label">D</div></div>
+              <div class="slider-container"><div class="slider" data-param="env.amp.sustain" data-min="0" data-max="1" data-value="0.8"><div class="slider-track"></div></div><div class="slider-label">S</div></div>
+              <div class="slider-container"><div class="slider" data-param="env.amp.release" data-min="0" data-max="3" data-value="0.3"><div class="slider-track"></div></div><div class="slider-label">R</div></div>
+            </div>
+          </div>
+          <div class="envelope-panel">
+            <div class="section-title">FILTER ENVELOPE</div>
+            <div class="adsr-controls">
+              <div class="slider-container"><div class="slider" data-param="env.flt.attack" data-min="0" data-max="0.5" data-value="0.02"><div class="slider-track"></div></div><div class="slider-label">A</div></div>
+              <div class="slider-container"><div class="slider" data-param="env.flt.decay" data-min="0" data-max="2" data-value="0.2"><div class="slider-track"></div></div><div class="slider-label">D</div></div>
+              <div class="slider-container"><div class="slider" data-param="env.flt.sustain" data-min="0" data-max="1" data-value="0.5"><div class="slider-track"></div></div><div class="slider-label">S</div></div>
+              <div class="slider-container"><div class="slider" data-param="env.flt.release" data-min="0" data-max="3" data-value="0.25"><div class="slider-track"></div></div><div class="slider-label">R</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section lfo-section">
+        <div class="lfo-basic">
+          <div class="section-title">LFO</div>
+          <div class="knob-container"><div class="knob" data-param="lfo.rate" data-min="0.05" data-max="20" data-value="4" data-scale="log"><div class="knob-indicator"></div><div class="knob-value">4 Hz</div></div><div class="knob-label">RATE</div></div>
+          <div class="knob-container"><div class="knob" data-param="lfo.amount" data-min="0" data-max="1" data-value="0"><div class="knob-indicator"></div><div class="knob-value">0%</div></div><div class="knob-label">AMOUNT</div></div>
+        </div>
+        <div class="lfo-destinations">
+          <div class="section-title">LFO DESTINATIONS</div>
+          <div class="knob-container"><div class="knob" data-param="lfo.dest.pitch" data-min="0" data-max="50" data-value="0"><div class="knob-indicator"></div><div class="knob-value">0</div></div><div class="knob-label">PITCH</div></div>
+          <div class="knob-container"><div class="knob" data-param="lfo.dest.cutoff" data-min="0" data-max="1" data-value="0"><div class="knob-indicator"></div><div class="knob-value">0%</div></div><div class="knob-label">FILTER</div></div>
+          <div class="knob-container"><div class="knob" data-param="lfo.dest.amp" data-min="0" data-max="1" data-value="0"><div class="knob-indicator"></div><div class="knob-value">0%</div></div><div class="knob-label">AMP</div></div>
+        </div>
+      </div>
+
+      <div class="section keyboard-section">
+        <div class="keyboard" id="keyboard"></div>
+        <div class="performance-controls">
+          <button class="toggle-btn" id="sustainBtn">SUSTAIN</button>
+          <div class="knob-container"><div class="knob" data-param="glide.time" data-min="0" data-max="0.3" data-value="0"><div class="knob-indicator"></div><div class="knob-value">0 ms</div></div><div class="knob-label">GLIDE</div></div>
+          <button class="toggle-btn" id="monoBtn">MONO</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
